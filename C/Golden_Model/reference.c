@@ -154,20 +154,28 @@ void Padding(int *raw_data, int Pad, int raw_Width, int channels, int* data_o)
 	int count = 0;
 	
 
+	// tensor를 각각의 행렬로 분리 후 
+	// 행렬을 행 과 열로 분리하여 조건을 OR로 완성
 	for (int k = 0; k < channels; k++)
 	{
-		for (int i = c1_size*k+0; i < c1_size*(k+1); i++)
+		for (int i = 0; i < c1_size; i++)
 		{
-			if (i- c1_size * k < new_Width * Pad)
-				*(data_o + i) = 0;
-			else if (i - c1_size * k >= new_Width * new_Width - new_Width * Pad)
-				*(data_o + i) = 0;
-			else if ((i - c1_size * k) % new_Width >= Pad && (i - c1_size * k) % new_Width < new_Width - Pad)
+			int row = i / new_Width;
+			int col = i % new_Width;
+
+			int out_idx = k * c1_size + i;
+
+			if (row < Pad ||
+				row >= new_Width - Pad ||
+				col < Pad ||
+				col >= new_Width - Pad)
 			{
-				*(data_o + i) = *(raw_data + count);
-				count++;
+				data_o[out_idx] = 0;
 			}
-			else *(data_o + i) = 0;
+			else
+			{
+				data_o[out_idx] = raw_data[count++];
+			}
 		}
 	}
 }
