@@ -149,32 +149,33 @@ void print_matrix_data(int *data, int Width, int channels)
 
 void Padding(int *raw_data, int Pad, int raw_Width, int channels, int* data_o)
 {
-	int new_Width = raw_Width + 2*Pad;
-	int c1_size = new_Width * new_Width;
-	int count = 0;
-	
+	int new_Width = raw_Width + 2 * Pad;
 
-	// tensor를 각각의 행렬로 분리 후 
-	// 행렬을 행 과 열로 분리하여 조건을 OR로 완성
+	int in_size = raw_Width * raw_Width;
+	int out_size = new_Width * new_Width;
+
+	// memset을 사용하여 array 값 0으로 초기화
+	memset(data_o, 0,
+		channels * out_size * sizeof(*data_o));
+
+	// 이미 0으로 초기화했으므로 raw_data값만 본래 위치에 집어넣기만 하면 됨.
+	// zero-padding 조건을 할 필요가 없음.
+
 	for (int k = 0; k < channels; k++)
 	{
-		for (int i = 0; i < c1_size; i++)
+		for (int y = 0; y < raw_Width; y++)
 		{
-			int row = i / new_Width;
-			int col = i % new_Width;
-
-			int out_idx = k * c1_size + i;
-
-			if (row < Pad ||
-				row >= new_Width - Pad ||
-				col < Pad ||
-				col >= new_Width - Pad)
+			for (int x = 0; x < raw_Width; x++)
 			{
-				data_o[out_idx] = 0;
-			}
-			else
-			{
-				data_o[out_idx] = raw_data[count++];
+				int in_idx = k * in_size
+					+ y * raw_Width
+					+ x;
+
+				int out_idx = k * out_size
+					+ (y + Pad) * new_Width
+					+ (x + Pad);
+
+				data_o[out_idx] = raw_data[in_idx];
 			}
 		}
 	}

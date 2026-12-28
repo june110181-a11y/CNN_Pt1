@@ -1,2 +1,3 @@
 ﻿  reference.c
+C:\Users\june1\Desktop\CNN_Pt1\C\Golden_Model\reference.c(158,2): warning C4013: 'memset'이(가) 정의되지 않았습니다. extern은 int형을 반환하는 것으로 간주합니다.
   Golden_Model.vcxproj -> C:\Users\june1\Desktop\CNN_Pt1\C\Golden_Model\x64\Debug\Golden_Model.exe
