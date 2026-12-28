@@ -11,7 +11,7 @@
 - Convolution 연산
 - Pooling
 
-Read_Input_data 함수를 Read_data로 좀 flexible하게 만들어야 할 듯
+Read_Input_data 함수를 Read_data로 좀 flexible하게 만들어야 할 듯 -- 먼저 만들기
 */
 
 #define _CRT_SECURE_NO_WARNINGS
@@ -77,8 +77,8 @@ void Config_init(Config* cfg)
 		return;
 	}
 
-	int w_num = (cfg->in_Width + 2 * cfg->Padding - cfg->k_Width)/cfg->Stride;
-	int h_num = (cfg->in_Height + 2 * cfg->Padding - cfg->k_Height)/cfg->Stride;
+	int w_num = (cfg->in_Width + 2 * cfg->Padding - cfg->k_Width);
+	int h_num = (cfg->in_Height + 2 * cfg->Padding - cfg->k_Height);
 
 	cfg->pre_pool_Width = (w_num >= 0) ? (w_num / cfg->Stride + 1) : 0;
 	cfg->pre_pool_Height = (h_num >= 0) ? (h_num / cfg->Stride + 1) : 0;
@@ -187,18 +187,26 @@ void Padding(int *raw_data, int Pad, int raw_Width, int channels, int* data_o)
 
 int main(void)
 {
+	const char* directory = "../material/";
 
+	const char* Input_Name = "Input_data";
+	const char* filter1 = "filter1";
+	const char* filter2 = "filter2";
+
+	char Input_Path[256];
+	char filter1_Path[256];
+	char filter2_Path[256];
 
 	Config conv1 = {
-		.in_Width		= 5		,
-		.in_Height		= 5		,
+		.in_Width		= 7		,
+		.in_Height		= 7		,
 		.in_Channels	= 2		,
 
 		.k_Width		= 3		,
 		.k_Height		= 3		,
-		.cnt_Filter		= 4		,
+		.cnt_Filter		= 2		,
 
-		.Padding		= 2		,
+		.Padding		= 1		,
 		.Stride			= 1		,
 
 		.pool_size		= 2		,
@@ -209,6 +217,10 @@ int main(void)
 	
 	Config_init(&conv1);
 	print_Config(&conv1);
+
+	snprintf(Input_Path, sizeof(Input_Path),
+		"%s%s%d%d_%d.txt", directory, Input_Name, conv1.in_Width, conv1.in_Height, conv1.in_Channels);
+	
 
 	int In_size = conv1.in_Width * conv1.in_Height * conv1.in_Channels;
 	

@@ -21,15 +21,23 @@ int main(void)
 	int f_Width, f_Height;
 	int size;
 	int channel;
+	int cnt_filter;
 
 	const char* directory = "../../material/";
+
+	// scanf로 filter size 입력(width, height, channel, cnt_filter)
+	printf("Input Width & Height & channel & cnt_filter: ");
+	scanf("%d %d %d %d", &f_Width, &f_Height, &channel, &cnt_filter);
+
+	size = f_Width * f_Height;
+
 
 	printf("File name: ");
 	if (scanf("%99s", filename) != 1)
 		return 1;
 
 	snprintf(filepath, sizeof(filepath),
-		"%s%s.txt", directory, filename);
+		"%s%s%d%d_%d%d.txt", directory, filename, f_Width, f_Height, channel, cnt_filter);
 
 	FILE* fp = fopen(filepath, "w");
 
@@ -41,15 +49,12 @@ int main(void)
 	printf("Opened file: %s\n", filepath);	
 
 
-	printf("Input Width & Height & channel: ");
-	scanf("%d %d %d", &f_Width, &f_Height, &channel);
-
-	size = f_Width * f_Height;
+	
 
 	srand((unsigned int)time(NULL));		// 실행될때마다 다른 난수 write
 	// srand(42);								// 실행될때마다 동일한 난수 write
 
-	for (int i = 0; i < size * channel; i++)
+	for (int i = 0; i < size * channel * cnt_filter; i++)
 	{
 		fprintf(fp, "%d\n", rand()%256);		
 
