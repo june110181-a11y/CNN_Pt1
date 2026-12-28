@@ -1,0 +1,55 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\june1\\Desktop\\CNN_Pt1\\C\\Golden_Model\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{FBC4A19D-C06B-4386-A8CF-D6A3F3623DFE}|Golden_Model.vcxproj|C:\\Users\\june1\\Desktop\\CNN_Pt1\\C\\Golden_Model\\reference.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{FBC4A19D-C06B-4386-A8CF-D6A3F3623DFE}|Golden_Model.vcxproj|solutionrelative:reference.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBC4A19D-C06B-4386-A8CF-D6A3F3623DFE}|Golden_Model.vcxproj|C:\\Users\\june1\\Desktop\\junha\\STUDY\\MNIST\\c_language\\reference\\reference01\\reference01.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "reference01.cpp",
+              "DocumentMoniker": "C:\\Users\\june1\\Desktop\\junha\\STUDY\\MNIST\\c_language\\reference\\reference01\\reference01.cpp",
+              "RelativeDocumentMoniker": "..\\..\\..\\junha\\STUDY\\MNIST\\c_language\\reference\\reference01\\reference01.cpp",
+              "ToolTip": "C:\\Users\\june1\\Desktop\\junha\\STUDY\\MNIST\\c_language\\reference\\reference01\\reference01.cpp",
+              "RelativeToolTip": "..\\..\\..\\junha\\STUDY\\MNIST\\c_language\\reference\\reference01\\reference01.cpp",
+              "ViewState": "AgIAAA0CAAAAAAAAAAAAABoCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-12-28T01:55:06.644Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "reference.c",
+              "DocumentMoniker": "C:\\Users\\june1\\Desktop\\CNN_Pt1\\C\\Golden_Model\\reference.c",
+              "RelativeDocumentMoniker": "reference.c",
+              "ToolTip": "C:\\Users\\june1\\Desktop\\CNN_Pt1\\C\\Golden_Model\\reference.c*",
+              "RelativeToolTip": "reference.c*",
+              "ViewState": "AgIAAK4AAAAAAAAAAAAAAL8AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2026-12-27T14:49:42.485Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

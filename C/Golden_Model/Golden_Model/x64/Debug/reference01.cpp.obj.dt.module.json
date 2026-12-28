@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Golden_Model\\x64\\Debug\\reference01.cpp.obj.dt.obj",
+            "outputs": [
+                "Golden_Model\\x64\\Debug\\reference01.cpp.obj.dt.module.json",
+                "Golden_Model\\x64\\Debug\\reference01.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
