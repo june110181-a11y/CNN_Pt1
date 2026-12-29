@@ -8,16 +8,18 @@
 
 다음에 할거: 
 - Filter Write 및 입력		ok
+- 코드 안정성 및 개선		진행중
 - Convolution 연산
 - Pooling
 
-Read_Input_data 함수를 Read_data로 좀 flexible하게 만들어야 할 듯 -- 먼저 만들기
+Read_Input_data 함수를 Read_data로 좀 flexible하게 만들어야 할 듯 ok
 */
 
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <stdlib.h> // malloc
 #include <stdint.h>
+#include <string.h>	//memset
 
 // Pooling type 선언;
 typedef enum {
@@ -65,16 +67,16 @@ typedef struct {
 	int* Weight1;
 	int* Weight2;
 
-	int* Ouput_data;
+	int* Output_data;
 
 }Data_set;
 
 
 
-void Config_init(Config* cfg)
+int Config_init(Config* cfg)
 {
 	if (cfg == NULL || cfg->Stride <= 0) {
-		return;
+		return 1;
 	}
 
 	int w_num = (cfg->in_Width + 2 * cfg->Padding - cfg->k_Width);
@@ -86,9 +88,11 @@ void Config_init(Config* cfg)
 	cfg->out_Width = cfg->pre_pool_Width / cfg->pool_size;
 	cfg->out_Height = cfg->pre_pool_Height / cfg->pool_size;
 	cfg->out_Channels = cfg->cnt_Filter;
+
+	return 0;
 }
 
-void print_Config(Config *cfg)
+int print_Config(Config *cfg)
 {
 	printf("===================== Config Value =======================\n");
 	printf("Input W, H, C: %d, %d, %d\n", cfg->in_Width, cfg->in_Height, cfg->in_Channels);
@@ -104,33 +108,33 @@ void print_Config(Config *cfg)
 	printf("Pre_pool_Width & Pre_pool_Height: %d, %d\n", cfg->pre_pool_Width, cfg->pre_pool_Height);
 	printf("Out_Width, Out_Height, Out_Channel: %d, %d, %d\n", cfg->out_Width, cfg->out_Height, cfg->out_Channels);
 	printf("===============================================================\n");
+	return 0;
 }
 
-void Read_Input_data(int* Input, int In_size)
+int Read_Data(const char* path, int* Data, int size)
 {
-	FILE* fp = fopen("../material/Input_data.txt", "r");
-	if (fp == NULL)
-	{
-		perror("fopen");
-		printf("Can't open Input_data.txt\n");
-		fclose(fp);
-	}
+	
 
-	for (int i = 0; i < In_size; i++) {
-		if (fscanf(fp, "%d", &Input[i]) != 1) {
-			printf("Read error: index %d\n", i);
-			fclose(fp);			
+	FILE* fp = fopen(path, "r");
+	if (fp == NULL){
+		perror("fopen");
+		printf("Can't Read file in %s", path);
+		return 1;
+	}
+	else {
+		for (int i = 0; i < size; i++) {
+			if (fscanf(fp, "%d", &Data[i]) != 1) {
+				printf("Read error: index %d\n", i);
+				fclose(fp);
+				return 2;
+			}
 		}
 	}
 	fclose(fp);
+	return 0;
 }
 
-void Read_Data(const char* path, double* Data, int size)
-{
-
-}
-
-void print_matrix_data(int *data, int Width, int channels)
+int print_matrix_data(int *data, int Width, int channels)
 {
 	int size = Width * Width;
 	for (int k = 0; k < channels; k++)
@@ -145,9 +149,10 @@ void print_matrix_data(int *data, int Width, int channels)
 			}
 		}
 	}
+	return 0;
 }
 
-void Padding(int *raw_data, int Pad, int raw_Width, int channels, int* data_o)
+int Padding(int *raw_data, int Pad, int raw_Width, int channels, int* data_o)
 {
 	int new_Width = raw_Width + 2 * Pad;
 
@@ -179,14 +184,27 @@ void Padding(int *raw_data, int Pad, int raw_Width, int channels, int* data_o)
 			}
 		}
 	}
+	return 0;
 }
 
+// dynamic allocate free;
+void Free_Data(Data_set* Data)
+{
+	free(Data->Input_data);
+	free(Data->Input_Padding);
 
+	free(Data->Weight1);
+	free(Data->Weight2);
 
+	free(Data->Output_data);
+
+	*Data = (Data_set){ 0 };
+}
 
 
 int main(void)
 {
+	int status = 1;
 	const char* directory = "../material/";
 
 	const char* Input_Name = "Input_data";
@@ -213,10 +231,13 @@ int main(void)
 		.pool_type		= MAX_POOL
 	};
 
-	Data_set Data;
+	// Data initailization NULL;
+	Data_set Data = { 0 };
 	
-	Config_init(&conv1);
-	print_Config(&conv1);
+	if(Config_init(&conv1)!=0)
+		return 1;
+	if(print_Config(&conv1)!=0)
+		return 1;
 
 	snprintf(Input_Path, sizeof(Input_Path),
 		"%s%s%d%d_%d.txt", directory, Input_Name, conv1.in_Width, conv1.in_Height, conv1.in_Channels);
@@ -229,34 +250,40 @@ int main(void)
 
 	// 동적 할당 및 Data read; 
 	Data.Input_data = (int*)malloc(sizeof(int) * In_size);
+	if (Data.Input_data == NULL) {
+		printf("Can't allocate Input data\n");
+		goto cleanup;		
+	}
+
 	Data.Input_Padding = (int*)malloc(sizeof(int) * Pad_size);
+	if (Data.Input_Padding == NULL) {
+		printf("Can't allocate Input_Padding\n");
+		goto cleanup;
+	}
 
 
-	if (Data.Input_data == NULL)
-		return -1;
-
-	Read_Input_data(Data.Input_data, In_size);
-	print_matrix_data(Data.Input_data, conv1.in_Width, conv1.in_Channels);
-
-	// Padding size 동적할당
+	//Read_Input_data(Data.Input_data, In_size);
+	if (Read_Data(Input_Path, Data.Input_data, In_size) != 0) {
+		goto cleanup;		
+	}
 	
-	//int* Pad_Input = (int*)malloc(sizeof(int) * Pad_Width * Pad_Width);
+	if (print_matrix_data(Data.Input_data, conv1.in_Width, conv1.in_Channels) != 0)
+		goto cleanup;
+	
 	
 	// Padding Input 설정;
-	Padding(Data.Input_data, conv1.Padding, conv1.in_Width, conv1.in_Channels, Data.Input_Padding);
-	print_matrix_data(Data.Input_Padding, Pad_Width, conv1.in_Channels);
+	if (Padding(Data.Input_data, conv1.Padding, conv1.in_Width, conv1.in_Channels, Data.Input_Padding) != 0)
+		goto cleanup;
+	if (print_matrix_data(Data.Input_Padding, Pad_Width, conv1.in_Channels) != 0)
+		goto cleanup;
 
-	
+	//Free_Data(&Data);
+	//return 0;
 
-	free(Data.Input_data);
-	Data.Input_data = NULL;
-	free(Data.Input_Padding);
-	Data.Input_Padding = NULL;
+	status = 0;
 	
-	
+cleanup :
+	Free_Data(&Data);
 
-	
-	
-
-	return 0;
+	return status;
 }
